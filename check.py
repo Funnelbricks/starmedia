@@ -24,3 +24,5 @@ assert all("site.js" in pages[p] for p in ("index","werk")), "slider pages need 
 assert all("class=\"pill\"" in h for h in pages.values()), "nav pill"
 
 assert all("↗" not in h.replace("↗︎","") for h in pages.values()), "↗ needs U+FE0E so iOS draws a text arrow, not an emoji"
+
+assert all(c.isprintable() or c.isspace() for c in Path("site.css").read_text(encoding="utf-8")), "control character in site.css"
