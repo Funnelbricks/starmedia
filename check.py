@@ -22,3 +22,5 @@ print('6 pages, booking, local links, 9 photos, 6 reviews and 2 vlogs OK')
 assert all("https://funnelbricks.com" in h for h in pages.values())
 assert all("site.js" in pages[p] for p in ("index","werk")), "slider pages need site.js"
 assert all("class=\"pill\"" in h for h in pages.values()), "nav pill"
+
+assert all("↗" not in h.replace("↗︎","") for h in pages.values()), "↗ needs U+FE0E so iOS draws a text arrow, not an emoji"
