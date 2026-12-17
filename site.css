@@ -78,3 +78,6 @@ footer:before,footer:after{inset:0;transform:none;-webkit-mask:none;mask:none;ba
 .menu summary:after{content:'';width:32px;height:32px;border-radius:50%;background:linear-gradient(#fff,#fff) 50% 40%/12px 1.5px no-repeat,linear-gradient(#fff,#fff) 50% 60%/12px 1.5px no-repeat,var(--brown);transition:transform .3s}
 .menu[open] summary:after{content:'';transform:rotate(45deg);background:linear-gradient(#fff,#fff) 50% 50%/14px 1.5px no-repeat,linear-gradient(#fff,#fff) 50% 50%/1.5px 14px no-repeat,var(--brown)}
 .menu nav{top:calc(100% + 6px)}}
+@media(max-width:760px){.services{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:12px;margin:-24px calc(50% - 50vw) 0;padding:6px 5vw 10px;scroll-padding-inline:5vw}.services::-webkit-scrollbar{display:none}
+.service{flex:0 0 80%!important;min-height:0;aspect-ratio:3/4;scroll-snap-align:start;padding:22px;box-shadow:0 14px 30px #49372c22}.service img{transform:none!important}.service small{top:18px;left:18px}.service h3{font-size:30px;max-width:none}.service p{font-size:15px;line-height:1.45}.service span{line-height:36px}
+.service:nth-child(3) img{object-position:72% 40%}}
