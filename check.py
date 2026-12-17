@@ -11,7 +11,7 @@ assert pages['samenwerkingen'].count('<blockquote>') == 6
 assert all('watch?v='+v in pages['sterre'] for v in ('gGsvK6bSEXs','ENE2miRGb_Q'))
 assert pages['index'].count('class="photo"') == 5
 assert pages['index'].count('class="review-card') == 6
-assert pages['index'].count('class="service-card"') == 3
+assert pages['index'].count('class="service"') == 3
 for html in pages.values():
     assert 'class="invitation"' in html
     for link in re.findall(r'(?:href|src)="([^":]+)"',html):
