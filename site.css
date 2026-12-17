@@ -73,3 +73,8 @@ footer:before,footer:after{inset:0;transform:none;-webkit-mask:none;mask:none;ba
 :is(.services .service:is(:hover,:focus-visible),.services:not(:hover):not(:focus-within) .service:first-child) img{transform:scale(1.06)}
 @media(max-width:760px){.services{flex-direction:column;height:auto;margin-top:-30px}.service{min-height:340px;padding:24px}.service h3{white-space:normal}.service p,.service span{max-height:none!important;opacity:1!important;margin-top:12px!important}}
 @media(prefers-reduced-motion:reduce){.service,.service img,.service p,.service span{transition:none}}
+@media(max-width:1120px){header .pill,.menu summary{box-sizing:border-box;height:50px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #7b5a4124;border-radius:999px;box-shadow:0 6px 20px #49372c14}header .pill{padding:0 22px}header .logo{width:118px}
+.menu summary{list-style:none;gap:12px;padding:0 10px 0 22px;margin-left:10px;font:600 15px Satoshi,Arial,sans-serif;color:var(--ink);cursor:pointer}.menu summary::-webkit-details-marker{display:none}
+.menu summary:after{content:'';width:32px;height:32px;border-radius:50%;background:linear-gradient(#fff,#fff) 50% 40%/12px 1.5px no-repeat,linear-gradient(#fff,#fff) 50% 60%/12px 1.5px no-repeat,var(--brown);transition:transform .3s}
+.menu[open] summary:after{content:'';transform:rotate(45deg);background:linear-gradient(#fff,#fff) 50% 50%/14px 1.5px no-repeat,linear-gradient(#fff,#fff) 50% 50%/1.5px 14px no-repeat,var(--brown)}
+.menu nav{top:calc(100% + 6px)}}
