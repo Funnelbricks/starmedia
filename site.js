@@ -37,11 +37,16 @@ for (const button of document.querySelectorAll('[data-video]')) {
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   for (const slider of document.querySelectorAll('.strip, .reviews')) {
     let hold = false;
+    // Endless loop: append inert copies of the cards so the row never ends in empty space.
+    const originals = [...slider.children];
+    for (const card of originals) { const copy = card.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); copy.tabIndex = -1; copy.querySelectorAll('a').forEach(a => a.tabIndex = -1); slider.append(copy); }
+    slider.loop = originals.length ? slider.children[originals.length].offsetLeft - originals[0].offsetLeft : 0;
     for (const e of ['pointerenter', 'focusin', 'touchstart']) slider.addEventListener(e, () => hold = true, { passive: true });
     for (const e of ['pointerleave', 'focusout', 'touchend']) slider.addEventListener(e, () => hold = false, { passive: true });
     setInterval(() => {
       if (hold || document.hidden) return;
       const step = slider.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(slider).columnGap);
+      if (slider.loop && slider.scrollLeft >= slider.loop) slider.scrollTo({ left: slider.scrollLeft - slider.loop, behavior: 'instant' });
       const atEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 5;
       slider.scrollTo({ left: atEnd ? 0 : slider.scrollLeft + step, behavior: 'smooth' });
     }, 3500);
