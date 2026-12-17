@@ -32,3 +32,18 @@ for (const button of document.querySelectorAll('[data-video]')) {
     player.focus();
   };
 }
+
+// Auto slider: advance one card every 3.5 s, rewind at the end, pause while the visitor hovers, touches or tabs into it.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  for (const slider of document.querySelectorAll('.strip, .reviews')) {
+    let hold = false;
+    for (const e of ['pointerenter', 'focusin', 'touchstart']) slider.addEventListener(e, () => hold = true, { passive: true });
+    for (const e of ['pointerleave', 'focusout', 'touchend']) slider.addEventListener(e, () => hold = false, { passive: true });
+    setInterval(() => {
+      if (hold || document.hidden) return;
+      const step = slider.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(slider).columnGap);
+      const atEnd = slider.scrollLeft + slider.clientWidth >= slider.scrollWidth - 5;
+      slider.scrollTo({ left: atEnd ? 0 : slider.scrollLeft + step, behavior: 'smooth' });
+    }, 3500);
+  }
+}

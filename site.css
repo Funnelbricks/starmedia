@@ -46,3 +46,4 @@ footer{position:relative;isolation:isolate;overflow:hidden;background:white;text
 @media(prefers-reduced-motion:no-preference){@keyframes rise{from{opacity:0;transform:translateY(16px)}}.stage a,.intro,.quote:not([hidden]),.lead{animation:rise .55s both}.stage .tile{animation-delay:.2s}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .powered{margin:40px auto 0;width:fit-content;font-size:14px;opacity:.75}.powered a{display:inline-flex;align-items:center;gap:6px;font-weight:700}.powered img{width:16px;height:16px}
 .hero:after{inset:0 calc(50% - 50vw)}.hero:after,.statement:before,footer:before,footer:after{-webkit-mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.strip,.reviews{scrollbar-width:none}.strip::-webkit-scrollbar,.reviews::-webkit-scrollbar{display:none}
