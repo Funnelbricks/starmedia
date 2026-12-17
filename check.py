@@ -1,0 +1,21 @@
+from pathlib import Path
+import re
+pages = {}
+for name in 'index diensten kennismaken werk samenwerkingen sterre'.split():
+    p = Path(name+'.html')
+    assert p.exists(), p
+    pages[name] = html = p.read_text(encoding='utf-8')
+    assert 'href="https://calendar.app.google/5UFwvPpU2GDdFGL57"' in html and 'Plan een kennismaking' in html
+assert pages['werk'].count('<figcaption>') == 9
+assert pages['samenwerkingen'].count('<blockquote>') == 5
+assert all('watch?v='+v in pages['sterre'] for v in ('gGsvK6bSEXs','ENE2miRGb_Q'))
+assert pages['index'].count('class="photo"') == 5
+assert pages['index'].count('class="review-card"') == 5
+assert pages['index'].count('class="service-card"') == 3
+for html in pages.values():
+    assert 'class="invitation"' in html
+    for link in re.findall(r'(?:href|src)="([^":]+)"',html):
+        file, _, anchor = link.partition('#')
+        if file: assert Path(file).is_file(), link
+        if anchor: assert f'id="{anchor}"' in (pages[Path(file).stem] if file else html), link
+print('6 pages, booking, local links, 9 photos, 5 reviews and 2 vlogs OK')

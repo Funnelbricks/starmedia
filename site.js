@@ -1,3 +1,14 @@
+const reviews = document.querySelector('.reviews');
+if (reviews && matchMedia('(min-width: 950px)').matches) {
+  reviews.scrollLeft = (reviews.scrollWidth - reviews.clientWidth) / 2;
+}
+function showService() {
+  const detail = document.getElementById(location.hash.slice(1));
+  if (detail instanceof HTMLDetailsElement) detail.open = true;
+}
+showService();
+addEventListener('hashchange', showService);
+
 const links = [...document.querySelectorAll('.orbit a')];
 if (links.length) {
   function selectReview() {
