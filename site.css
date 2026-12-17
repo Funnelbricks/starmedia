@@ -54,3 +54,5 @@ header .pill>nav{gap:2px;font:500 14px Raleway,sans-serif}header .pill>nav a{pad
 header>.book{margin-left:auto;background:var(--ink)}header>.book:hover{background:var(--brown);color:#fff;text-decoration:none}
 @media(max-width:1120px){header{justify-content:space-between}header .pill>nav{display:none}header .pill{padding:9px 22px}header .logo{border:0;padding:0;margin:0}header>.book{position:static;margin-left:auto}.menu summary{background:#fff;border:1px solid #7b5a411a;border-radius:999px;padding:9px 18px;font-size:16px;box-shadow:0 4px 18px #49372c12;margin-left:10px}}
 .orbit{gap:2.5%}.orbit a{width:13%}@media(max-width:850px){.orbit{gap:2%}.orbit a{width:14%}}
+footer:before,footer:after{inset:0;transform:none;-webkit-mask:none;mask:none;background:url(images/sand-foot.webp) no-repeat 0 100%/auto 80%;opacity:.3}footer:after{transform:scaleX(-1);background-size:auto 55%;opacity:.24}@media(max-width:650px){footer:before,footer:after{height:auto;background-size:auto 46%;background-position:0 100%}footer:after{background-size:auto 32%}}
+@media(max-width:650px){footer:before{background-size:auto 38%;opacity:.22}footer:after{display:none}}
