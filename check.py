@@ -19,3 +19,4 @@ for html in pages.values():
         if file: assert Path(file).is_file(), link
         if anchor: assert f'id="{anchor}"' in (pages[Path(file).stem] if file else html), link
 print('6 pages, booking, local links, 9 photos, 5 reviews and 2 vlogs OK')
+assert all("https://funnelbricks.com" in h for h in pages.values())
